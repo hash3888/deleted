@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="hi-Latn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sorry Sneha</title>
+<meta name="claude:search" content="A Hinglish apology story for Sneha: photo and caption cards with a Next button, a video, a forgive me question with a No button that runs away, and a celebration screen with replay. Pink and purple gradient.">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{color-scheme:light dark;--card:#fffffff0;--ink:#3f3347;--a:#fbcfe8;--b:#e9d5ff;--c:#f9a8d4;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--card:#2e1f36f0;--ink:#fbe9f3;--a:#3b1530;--b:#24153d;--c:#4a1838}}
+:root[data-theme="dark"]{--card:#2e1f36f0;--ink:#fbe9f3;--a:#3b1530;--b:#24153d;--c:#4a1838}
+body{min-height:100vh;background:linear-gradient(135deg,var(--a),var(--b),var(--c));color:var(--ink);font:1.1rem/1.6 ui-rounded,"Segoe UI",system-ui,sans-serif;text-align:center;overflow-x:hidden}
+nav{display:flex;justify-content:space-between;padding:14px 22px;background:#ffffff33;font-weight:700;color:#e11d6b}
+section{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:24px;justify-content:center;align-items:center;min-height:85vh;padding:24px;animation:in .6s}
+@keyframes in{from{opacity:0;transform:scale(.92)}}
+.box{background:var(--card);border-radius:36px;box-shadow:0 20px 50px #8b1e5a33;padding:28px;width:min(100%,420px)}
+.media{padding:14px}
+img,video{display:block;width:100%;max-height:60vh;object-fit:contain;border-radius:26px}
+h2{font-size:1.6rem;line-height:1.5;margin-bottom:20px}
+button{font:700 1.15rem inherit;font-family:inherit;border:0;border-radius:99px;padding:13px 34px;margin:6px;color:#fff;background:linear-gradient(90deg,#db2777,#e11d48);cursor:pointer}
+#yes{background:linear-gradient(90deg,#15803d,#047857)}
+.f{position:fixed;bottom:-40px;pointer-events:none;animation:up linear infinite}
+@keyframes up{to{transform:translateY(-115vh) rotate(40deg)}}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.f{display:none}}
+</style>
+</head>
+<body>
+<nav><span>Sneha 💗</span><span>Love you cutie 💕</span></nav>
+<main></main>
+<script>
+const main = document.querySelector("main");
+const story = [
+  ["p1.jpg", "Mera bacchaaa… belan neeche rakho, pehle ek baat sun lo 🥺"],
+  ["p4.jpg", "Kuchu puchu, yaad hai yeh meethi meethi baatein? Main bahut miss kar raha hoon 💬"],
+  ["p2.jpg", "Meri shona, tumhara mere kandhe pe sar rakhna, mera sabse bada sukoon 🫶"],
+  ["p3.jpg", "Lights bahut thi, par meri nazar mein sirf meri jaanu ✨"],
+  ["video.mp4", "Aur yeh meri gudiya ke liye, dil se 🎥"],
+  ["p2.jpg", "Sorry mera baccha. Gussa apni jagah, par main hamesha “hum” ko chununga. Maaf kar do na ❤️"]
+];
+let at = 0;
+function box(html) { main.innerHTML = "<section>" + html + "</section>"; scrollTo(0, 0); }
+function frame() {
+  const [src, text] = story[at];
+  const media = src.endsWith("mp4")
+    ? `<video src="${src}" controls playsinline preload="auto"></video>`
+    : `<img src="${src}" alt="Hamari yaadein">`;
+  box(`<div class="box media">${media}</div><div class="box"><h2>${text}</h2><button id="next">Next 💖</button></div>`);
+  document.getElementById("next").onclick = () => ++at < story.length ? frame() : question();
+}
+function question() {
+  box(`<div class="box"><h2>Mera kuchu puchu, ab narazgi khatam? 🥺</h2><button id="yes">Yes ❤️</button><button id="no">No 😤</button></div>`);
+  const no = document.getElementById("no");
+  let tries = 0;
+  no.onclick = () => {
+    if (++tries >= 5) { no.hidden = true; return; }
+    no.style.position = "fixed";
+    no.style.left = 10 + Math.random() * (innerWidth - 150) + "px";
+    no.style.top = 70 + Math.random() * (innerHeight - 150) + "px";
+    no.style.margin = 0;
+    no.textContent = ["Soch lo 🥺", "Please na 😢", "Pakka? 💔", "Last chance 🙈"][tries - 1];
+  };
+  document.getElementById("yes").onclick = final;
+}
+function final() {
+  box(`<div class="box"><div style="font-size:4rem">🥳🎉💞</div><h2>Mujhe pata tha meri kuchupuchu Sneha zyada der naraz nahi reh sakti 🥹</h2><button id="again">Replay 🔁</button></div>`);
+  document.getElementById("again").onclick = () => { at = 0; frame(); };
+}
+for (let i = 0; i < 20; i++) {
+  const s = document.createElement("span");
+  s.className = "f";
+  s.textContent = ["💗","🍬","🧸","💖","✨"][i % 5];
+  s.style.left = Math.random() * 95 + "vw";
+  s.style.animationDuration = 12 + Math.random() * 10 + "s";
+  s.style.animationDelay = -Math.random() * 20 + "s";
+  document.body.appendChild(s);
+}
+frame();
+</script>
+</body>
+</html>
